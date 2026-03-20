@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600.0" prefWidth="900.0" styleClass="app-root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.banking.controller.StaffDashboardController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="dashboard-header">
+            <padding>
+                <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
+            </padding>
+            <children>
+                <Label fx:id="welcomeLabel" styleClass="page-title" text="Staff Dashboard" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button mnemonicParsing="false" onAction="#handleLogout" styleClass="danger-button" text="Logout" />
+            </children>
+        </HBox>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Customer Management">
+                    <content>
+                        <HBox spacing="14.0">
+                            <padding>
+                                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                            </padding>
+                            <children>
+                                <VBox prefWidth="300.0" spacing="10.0" styleClass="card">
+                                    <children>
+                                        <Label styleClass="section-title" text="Create / Update Customer" />
+                                        <TextField fx:id="firstNameField" promptText="First name" />
+                                        <TextField fx:id="lastNameField" promptText="Last name" />
+                                        <TextField fx:id="phoneField" promptText="Phone" />
+                                        <TextField fx:id="emailField" promptText="Email" />
+                                        <TextArea fx:id="addressArea" prefRowCount="3" promptText="Address" wrapText="true" />
+                                        <DatePicker fx:id="dobPicker" promptText="Date of birth" />
+                                        <ComboBox fx:id="accountTypeComboBox" prefWidth="260.0" />
+                                        <HBox spacing="10.0">
+                                            <children>
+                                                <Button mnemonicParsing="false" onAction="#handleCreateCustomer" styleClass="primary-button" text="Create" />
+                                                <Button mnemonicParsing="false" onAction="#handleUpdateCustomer" styleClass="secondary-button" text="Update" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <HBox spacing="10.0" styleClass="card">
+                                            <children>
+                                                <TextField fx:id="searchField" promptText="Search by name or ID" HBox.hgrow="ALWAYS" />
+                                                <Button mnemonicParsing="false" onAction="#handleSearchCustomer" styleClass="primary-button" text="Search" />
+                                            </children>
+                                        </HBox>
+                                        <TableView fx:id="customerTable" VBox.vgrow="ALWAYS">
+                                            <columns>
+                                                <TableColumn fx:id="customerIdColumn" prefWidth="80.0" text="ID" />
+                                                <TableColumn fx:id="customerNameColumn" prefWidth="180.0" text="Name" />
+                                                <TableColumn fx:id="customerEmailColumn" prefWidth="180.0" text="Email" />
+                                                <TableColumn fx:id="customerPhoneColumn" prefWidth="120.0" text="Phone" />
+                                                <TableColumn fx:id="customerAccountColumn" prefWidth="180.0" text="Account" />
+                                            </columns>
+                                        </TableView>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </content>
+                </Tab>
+                <Tab text="Manage Transactions">
+                    <content>
+                        <VBox spacing="12.0">
+                            <padding>
+                                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                            </padding>
+                            <children>
+                                <HBox spacing="10.0" styleClass="card">
+                                    <children>
+                                        <DatePicker fx:id="transactionFromDatePicker" promptText="From date" />
+                                        <DatePicker fx:id="transactionToDatePicker" promptText="To date" />
+                                        <ComboBox fx:id="transactionTypeComboBox" prefWidth="150.0" />
+                                        <Button mnemonicParsing="false" onAction="#handleApplyTransactionFilter" styleClass="primary-button" text="Apply Filter" />
+                                    </children>
+                                </HBox>
+                                <TableView fx:id="transactionTable" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="transactionIdColumn" prefWidth="70.0" text="ID" />
+                                        <TableColumn fx:id="transactionAccountColumn" prefWidth="150.0" text="Account" />
+                                        <TableColumn fx:id="transactionTypeColumn" prefWidth="110.0" text="Type" />
+                                        <TableColumn fx:id="transactionAmountColumn" prefWidth="110.0" text="Amount" />
+                                        <TableColumn fx:id="transactionDescriptionColumn" prefWidth="230.0" text="Description" />
+                                        <TableColumn fx:id="transactionStatusColumn" prefWidth="100.0" text="Status" />
+                                        <TableColumn fx:id="transactionDateColumn" prefWidth="150.0" text="Date" />
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+                <Tab text="Reports">
+                    <content>
+                        <VBox spacing="12.0">
+                            <padding>
+                                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                            </padding>
+                            <children>
+                                <Label styleClass="section-title" text="Transaction Summary" />
+                                <HBox spacing="12.0">
+                                    <children>
+                                        <VBox spacing="6.0" styleClass="summary-card">
+                                            <children>
+                                                <Label styleClass="sub-title" text="Total Deposits" />
+                                                <Label fx:id="totalDepositsLabel" styleClass="summary-value" text="\$0.00" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="6.0" styleClass="summary-card">
+                                            <children>
+                                                <Label styleClass="sub-title" text="Total Withdrawals" />
+                                                <Label fx:id="totalWithdrawalsLabel" styleClass="summary-value" text="\$0.00" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="6.0" styleClass="summary-card">
+                                            <children>
+                                                <Label styleClass="sub-title" text="Total Transfers" />
+                                                <Label fx:id="totalTransfersLabel" styleClass="summary-value" text="\$0.00" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+                                <Button mnemonicParsing="false" onAction="#handleGenerateReports" styleClass="primary-button" text="Generate Reports" />
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>
+

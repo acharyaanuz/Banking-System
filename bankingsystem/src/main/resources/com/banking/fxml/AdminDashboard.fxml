@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600.0" prefWidth="900.0" styleClass="app-root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.banking.controller.AdminDashboardController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="dashboard-header">
+            <padding>
+                <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
+            </padding>
+            <children>
+                <Label fx:id="welcomeLabel" styleClass="page-title" text="Admin Dashboard" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button mnemonicParsing="false" onAction="#handleLogout" styleClass="danger-button" text="Logout" />
+            </children>
+        </HBox>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Manage Staff">
+                    <content>
+                        <HBox spacing="14.0">
+                            <padding>
+                                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                            </padding>
+                            <children>
+                                <VBox prefWidth="300.0" spacing="10.0" styleClass="card">
+                                    <children>
+                                        <Label styleClass="section-title" text="Staff Details" />
+                                        <TextField fx:id="staffNameField" promptText="Name" />
+                                        <TextField fx:id="staffDepartmentField" promptText="Department" />
+                                        <TextField fx:id="staffRoleField" promptText="Role" />
+                                        <TextField fx:id="staffUsernameField" promptText="Username" />
+                                        <TextField fx:id="staffPasswordField" promptText="Password" />
+                                        <DatePicker fx:id="staffOpenDatePicker" promptText="Open date" />
+                                        <HBox spacing="10.0">
+                                            <children>
+                                                <Button mnemonicParsing="false" onAction="#handleAddStaff" styleClass="primary-button" text="Add" />
+                                                <Button mnemonicParsing="false" onAction="#handleUpdateStaff" styleClass="secondary-button" text="Update" />
+                                            </children>
+                                        </HBox>
+                                        <HBox spacing="10.0">
+                                            <children>
+                                                <Button mnemonicParsing="false" onAction="#handleDeleteStaff" styleClass="danger-button" text="Delete" />
+                                                <Button mnemonicParsing="false" onAction="#handleAssignPermissions" styleClass="primary-button" text="Assign Permissions" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                                <TableView fx:id="staffTable" HBox.hgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="staffIdColumn" prefWidth="70.0" text="ID" />
+                                        <TableColumn fx:id="staffNameColumn" prefWidth="160.0" text="Name" />
+                                        <TableColumn fx:id="staffDepartmentColumn" prefWidth="130.0" text="Department" />
+                                        <TableColumn fx:id="staffRoleColumn" prefWidth="120.0" text="Role" />
+                                        <TableColumn fx:id="staffUsernameColumn" prefWidth="150.0" text="Username" />
+                                        <TableColumn fx:id="staffOpenDateColumn" prefWidth="110.0" text="Open Date" />
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </HBox>
+                    </content>
+                </Tab>
+                <Tab text="Monitor Transactions">
+                    <content>
+                        <VBox spacing="12.0">
+                            <padding>
+                                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                            </padding>
+                            <children>
+                                <HBox spacing="10.0" styleClass="card">
+                                    <children>
+                                        <DatePicker fx:id="transactionFromDatePicker" promptText="From date" />
+                                        <DatePicker fx:id="transactionToDatePicker" promptText="To date" />
+                                        <ComboBox fx:id="transactionTypeComboBox" prefWidth="150.0" />
+                                        <Button mnemonicParsing="false" onAction="#handleApplyTransactionFilter" styleClass="primary-button" text="Apply Filter" />
+                                    </children>
+                                </HBox>
+                                <TableView fx:id="transactionTable" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="transactionIdColumn" prefWidth="70.0" text="ID" />
+                                        <TableColumn fx:id="transactionAccountColumn" prefWidth="150.0" text="Account" />
+                                        <TableColumn fx:id="transactionTypeColumn" prefWidth="110.0" text="Type" />
+                                        <TableColumn fx:id="transactionAmountColumn" prefWidth="110.0" text="Amount" />
+                                        <TableColumn fx:id="transactionDescriptionColumn" prefWidth="230.0" text="Description" />
+                                        <TableColumn fx:id="transactionStatusColumn" prefWidth="100.0" text="Status" />
+                                        <TableColumn fx:id="transactionDateColumn" prefWidth="150.0" text="Date" />
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+                <Tab text="System Reports">
+                    <content>
+                        <VBox spacing="14.0">
+                            <padding>
+                                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                            </padding>
+                            <children>
+                                <HBox spacing="12.0">
+                                    <children>
+                                        <VBox spacing="6.0" styleClass="summary-card">
+                                            <children>
+                                                <Label styleClass="sub-title" text="Customers" />
+                                                <Label fx:id="customerCountLabel" styleClass="summary-value" text="0" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="6.0" styleClass="summary-card">
+                                            <children>
+                                                <Label styleClass="sub-title" text="Accounts" />
+                                                <Label fx:id="accountCountLabel" styleClass="summary-value" text="0" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="6.0" styleClass="summary-card">
+                                            <children>
+                                                <Label styleClass="sub-title" text="Staff" />
+                                                <Label fx:id="staffCountLabel" styleClass="summary-value" text="0" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="6.0" styleClass="summary-card">
+                                            <children>
+                                                <Label styleClass="sub-title" text="Total Balance" />
+                                                <Label fx:id="totalBalanceLabel" styleClass="summary-value" text="\$0.00" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+                                <HBox spacing="12.0">
+                                    <children>
+                                        <VBox spacing="6.0" styleClass="summary-card">
+                                            <children>
+                                                <Label styleClass="sub-title" text="Deposits" />
+                                                <Label fx:id="depositsLabel" styleClass="summary-value" text="\$0.00" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="6.0" styleClass="summary-card">
+                                            <children>
+                                                <Label styleClass="sub-title" text="Withdrawals" />
+                                                <Label fx:id="withdrawalsLabel" styleClass="summary-value" text="\$0.00" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="6.0" styleClass="summary-card">
+                                            <children>
+                                                <Label styleClass="sub-title" text="Transfers" />
+                                                <Label fx:id="transfersLabel" styleClass="summary-value" text="\$0.00" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+                                <HBox spacing="10.0">
+                                    <children>
+                                        <Button mnemonicParsing="false" onAction="#handleRefreshReports" styleClass="primary-button" text="Refresh Reports" />
+                                        <Button mnemonicParsing="false" onAction="#handleBackupDatabase" styleClass="secondary-button" text="Backup Database" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>
+
